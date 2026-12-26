@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)https://electricitybillcalculatorbytanishqgp.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3b64b631-f6a2-417a-938b-678ccf7bda56
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Bill Calculator - Tanishq Arora A7-10</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fcfcfd;--ink:#0a0a0f;--line:#ececf0;--violet:#7c3aed;--muted:#7c7e87}
+html,body{width:100%; overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.cursor-glow{position:fixed;width:900px;height:900px;background:radial-gradient(circle, rgba(124,58,237,0.18) 0%, rgba(6,182,214,0.12) 30%, rgba(236,72,153,0.08) 50%, transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:0.08s}
+.container{max-width:1280px;margin:auto;padding:20px 22px 60px; width:100%}
+
+/* NAV - CENTRE ALIGNED */
+.nav{
+  width:100%; min-height:70px; background:rgba(255,255,255,0.92); backdrop-filter:blur(48px) saturate(220%);
+  border:1px solid rgba(255,255,255,0.9); box-shadow:0 24px 70px rgba(0,0,0,0.08); border-radius:24px;
+  display:flex; justify-content:center; align-items:center; flex-wrap:wrap; padding:14px 20px; gap:14px;
+  position:sticky; top:14px; z-index:100; overflow:visible;
+}
+.nav-left{display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; text-align:center}
+.logo{width:46px;height:46px;border-radius:13px;background:conic-gradient(from 180deg, #7c3aed, #06b6d4, #ec4899, #f59e0b, #7c3aed);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;animation:rotateHue 6s linear infinite;box-shadow:0 0 40px #7c3aed66; flex-shrink:0}
+@keyframes rotateHue{to{filter:hue-rotate(360deg)}}
+.nav-badge{background:#0a0a0f;color:#fff;padding:10px 18px;border-radius:999px;font-size:11px;font-weight:700;text-align:center;white-space:nowrap;overflow:visible;flex-shrink:0}
+
+.hero{display:grid;grid-template-columns:1.4fr 0.7fr;gap:20px;margin-top:28px; width:100%}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
+
+.hero-card{
+  background:#fff;border-radius:34px;padding:44px 40px 36px;position:relative;overflow:visible;
+  box-shadow:0 36px 100px rgba(0,0,0,0.10);width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;
+}
+.hero-card::before{content:'';position:absolute;inset:-3px;border-radius:34px;background:linear-gradient(120deg, #7c3aed, #06b6d4, #ec4899, #f59e0b, #7c3aed);background-size:400% 400%;animation:gradientMove 5s ease infinite;z-index:-1}
+.hero-card::after{content:'';position:absolute;inset:3px;border-radius:31px;background:#fff;z-index:-1}
+@keyframes gradientMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-title{font-family:'Syne';font-weight:800;line-height:1.1;letter-spacing:-1.2px;margin-top:20px;width:100%;overflow:visible;text-align:center}
+.line1{font-size:clamp(22px, 2.8vw, 36px);display:block;color:var(--ink); text-align:center; white-space:normal}
+.line2{font-size:clamp(22px, 2.8vw, 40px);display:block;white-space:normal;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-1px;line-height:1.15;margin-top:6px;max-width:100%;text-align:center;overflow:visible}
+.line3{font-size:clamp(22px, 2.8vw, 36px);display:block;color:var(--ink);margin-top:6px; text-align:center; white-space:normal}
+.grad-text{background:linear-gradient(100deg, #7c3aed 0%, #06b6d4 30%, #ec4899 65%, #f59e0b 100%);background-size:350% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradShift 5s ease infinite;display:inline;filter:drop-shadow(0 0 20px #7c3aed22);word-break:keep-all;overflow:visible}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;line-height:1.7;max-width:560px; text-align:center; width:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px; width:100%}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{background:linear-gradient(180deg,#f9f9fb,#fff);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;transition:.45s;box-shadow:0 4px 16px rgba(0,0,0,0.03); overflow:visible}
+.metric b{font-family:'Syne';font-size:22px;display:block; text-align:center}.metric span{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted);margin-top:5px;display:block; text-align:center}
+
+/* SIDE CARD */
+.side-card{
+  background:radial-gradient(160% 160% at 10% 10%, #232330 0%, #0a0a0f 65%);
+  border-radius:34px;padding:28px 22px;color:#fff;position:relative;overflow:visible;
+  box-shadow:0 48px 120px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+  width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.side-card::before{content:'';position:absolute;width:600px;height:600px;background:conic-gradient(from 0deg, #7c3aed55, #06b6d488, #ec489966, #f59e0b55, #7c3aed55);top:-220px;right:-220px;filter:blur(45px);animation:rotate 12s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* ===== FANCY DARK FONT CALCULATION - CENTRE ALIGNED ===== */
+.formula-heading{
+  display:inline-flex;align-items:center;justify-content:center;background:#ffffff;color:#0a0a0f;
+  padding:10px 18px;border-radius:999px;font-size:clamp(9px, 2.2vw, 11px);letter-spacing:0.8px;font-weight:800;
+  white-space:normal;word-break:keep-all;overflow:visible;text-align:center;max-width:100%;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.3), 0 8px 24px rgba(0,0,0,0.25);
+}
+.code-box{
+  margin-top:18px;background:#ffffff;border:1px solid #ececf0;border-radius:18px;padding:16px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.12), inset 0 1px 0 #fff;overflow:visible;width:100%;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.calc-item{
+  width:100%;
+  background:linear-gradient(180deg, #ffffff, #f8f8fb);
+  border:1px solid #ececf0;
+  border-radius:12px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.04);
+  position:relative;
+  overflow:visible;
+  transition:0.4s cubic-bezier(.16,1,.3,1);
+  text-align:center;
+}
+.calc-item::before{
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:4px;
+  border-radius:12px 0 0 12px;
+}
+.calc-item:nth-child(1)::before{background:linear-gradient(180deg, #7c3aed, #a78bfa)}
+.calc-item:nth-child(2)::before{background:linear-gradient(180deg, #0891b2, #22d3ee)}
+.calc-item:nth-child(3)::before{background:linear-gradient(180deg, #db2777, #fb7185)}
+.calc-item:nth-child(4)::before{background:linear-gradient(180deg, #059669, #34d399)}
+.calc-item:hover{transform:translateY(-3px) scale(1.02); box-shadow:0 12px 32px rgba(0,0,0,0.10); border-color:#e0e7ff}
+.calc-label{
+  font-family:'Plus Jakarta Sans';
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.8px;
+  color:#0a0a0f;
+  text-transform:uppercase;
+  text-align:center;
+}
+.calc-formula{
+  font-family:'JetBrains Mono';
+  font-size:clamp(11px, 2.4vw, 13px);
+  font-weight:800;
+  color:#111827;
+  text-align:center;
+  line-height:1.4;
+  white-space:normal;
+  word-break:keep-all;
+}
+.calc-item:nth-child(1) .calc-formula{color:#4c1d95}
+.calc-item:nth-child(2) .calc-formula{color:#0e7490}
+.calc-item:nth-child(3) .calc-formula{color:#9d174d}
+.calc-item:nth-child(4) .calc-formula{color:#065f46}
+
+.calc-total{
+  width:100%;
+  margin-top:4px;
+  background:linear-gradient(135deg, #0a0a0f, #1e1b4b);
+  border-radius:12px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(124,58,237,0.2), 0 0 30px rgba(124,58,237,0.15);
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.calc-total::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transform:translateX(-100%);
+  animation:shineMove 3s infinite;
+}
+@keyframes shineMove{to{transform:translateX(100%)}}
+.total-label{font-size:9px; letter-spacing:1.2px; font-weight:800; color:#a5b4fc; text-align:center}
+.total-formula{
+  font-family:'JetBrains Mono';
+  font-size:clamp(11px, 2.6vw, 13.5px);
+  font-weight:800;
+  background:linear-gradient(90deg, #fde68a, #f9a8d4, #93c5fd, #6ee7b7);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-align:center;
+  line-height:1.4;
+}
+
+.main-grid{display:grid;grid-template-columns:1.3fr 0.7fr;gap:20px;margin-top:20px; width:100%}
+@media(max-width:980px){.main-grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 12px 36px rgba(0,0,0,0.05);transition:.55s;overflow:visible; width:100%; text-align:center}
+.input{width:100%;margin-top:9px;background:#f8f8fb;border:1.5px solid var(--line);border-radius:13px;padding:14px 16px;font-size:13.5px;font-weight:600;outline:none;transition:.32s; text-align:center}
+.input:focus{background:#fff;border-color:var(--violet);box-shadow:0 0 0 6px #7c3aed16, 0 0 36px #7c3aed28}
+.btn{width:100%;margin-top:20px;padding:16px;background:linear-gradient(135deg,#0a0a0f,#1c1c28);color:#fff;border:none;border-radius:13px;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 16px 32px rgba(0,0,0,0.20);position:relative;overflow:hidden;transition:.45s}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#7c3aed,#06b6d4,#ec4899,#f59e0b);opacity:0;transition:.45s}
+.btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 20px 40px rgba(0,0,0,0.22), 0 0 30px #7c3aed44}
+.btn:hover::after{opacity:1}.btn span{position:relative;z-index:1}
+.bill{display:none;background:#fff;border-radius:26px;overflow:visible;box-shadow:0 48px 120px rgba(0,0,0,0.18);margin-top:20px;position:relative; width:100%}
+.bill::before{content:'';position:absolute;inset:0;border-radius:26px;padding:2.5px;background:linear-gradient(120deg,#7c3aed,#06b6d4,#ec4899,#f59e0b);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gradientMove 4s ease infinite}
+.bill.show{display:block;animation:popMax .85s cubic-bezier(.16,1,.3,1)}
+@keyframes popMax{0%{transform:translateY(32px) scale(.96);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+.row{display:flex;justify-content:space-between;align-items:center; flex-wrap:wrap; gap:8px; padding:14px 20px;border-bottom:1px solid #f8f8fa;font-size:13.5px; text-align:center; overflow:visible}
+.row.total{background:linear-gradient(135deg,#0a0a0f,#1e1e2a);margin:14px;border-radius:13px;border:none;position:relative;overflow:visible; justify-content:center; gap:12px}
+.row.total span,.row.total b{color:#fff;position:relative}
+.calc{margin:14px 18px;background:#f8f8fb;border:1px dashed #d1d5db;padding:14px;border-radius:12px;font-family:'JetBrains Mono';font-size:11px;line-height:1.9; text-align:center; overflow:visible; white-space:normal}
+</style>
+</head>
+<body>
+<canvas id="particles" width="1536" height="730"></canvas>
+<div class="cursor-glow" id="glow" style="left: 354px; top: 1px;"></div>
+<div class="container">
+
+<div class="nav">
+  <div class="nav-left">
+    <div class="logo">⚡</div>
+    <div>
+      <div style="font-family:'Syne';font-weight:800;font-size:clamp(11px, 3vw, 14px); line-height:1.1; text-align:center">ELECTRICITY BILL CALCULATOR</div>
+      <div style="font-size:9px;color:#7c7e87;font-weight:700;letter-spacing:1.2px; text-align:center; margin-top:2px">SLAB BASED SYSTEM</div>
+    </div>
+  </div>
+  <div class="nav-badge">Tanishq Arora • A7-10</div>
+</div>
+
+<div class="hero">
+<div class="hero-card" id="tiltCard">
+<div style="display:inline-flex;background:#f4f1ff;border:1px solid #ede7ff;color:#6d28d9;font-size:10px;font-weight:800;letter-spacing:1px;padding:9px 15px;border-radius:999px; text-align:center; justify-content:center">⚡ 100% ACCURATE SLAB CALCULATION</div>
+<div class="hero-title">
+<span class="line1">Smart</span>
+<span class="line2"><span class="grad-text">Electricity Bill Calculator</span></span>
+<span class="line3">with Slab Logic</span>
+</div>
+<p class="hero-desc">Calculate electricity bill with accurate slab rates. Includes fixed charge and electricity duty with full breakdown.</p>
+<div class="metrics">
+<div class="metric"><b>4</b><span>SLAB RATES</span></div>
+<div class="metric"><b>12</b><span>MONTHS</span></div>
+<div class="metric"><b>₹100</b><span>FIXED CHARGE</span></div>
+<div class="metric"><b>5%</b><span>ELECTRICITY DUTY</span></div>
+</div>
+</div>
+
+<div class="side-card">
+<div class="formula-heading">⚡ ELECTRICITY BILL CALCULATION FORMULA</div>
+<div class="code-box">
+  <div class="calc-item">
+    <div class="calc-label">0 - 100 Units</div>
+    <div class="calc-formula">units × ₹3.5</div>
+  </div>
+  <div class="calc-item">
+    <div class="calc-label">101 - 200 Units</div>
+    <div class="calc-formula">100×3.5 + (u-100)×4.5</div>
+  </div>
+  <div class="calc-item">
+    <div class="calc-label">201 - 400 Units</div>
+    <div class="calc-formula">100×3.5 + 100×4.5 + (u-200)×6</div>
+  </div>
+  <div class="calc-item">
+    <div class="calc-label">Above 400 Units</div>
+    <div class="calc-formula">100×3.5 + 100×4.5 + 200×6 + (u-400)×7.5</div>
+  </div>
+  <div class="calc-total">
+    <div class="total-label">FINAL BILL FORMULA</div>
+    <div class="total-formula">Total Bill = Energy + Fixed Charge(₹100) + Duty(5%)</div>
+  </div>
+</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px; width:100%">
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.05); overflow:visible"><div style="font-size:9px;color:#6b7280;font-weight:800;letter-spacing:1px; text-align:center">EXAMPLE</div><div style="font-weight:800;margin-top:4px;color:#7c3aed; text-align:center">250 units = ₹1255</div></div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.05); overflow:visible"><div style="font-size:9px;color:#6b7280;font-weight:800;letter-spacing:1px; text-align:center">STATUS</div><div style="font-weight:800;color:#059669;margin-top:4px; text-align:center">VERIFIED ✓</div></div>
+</div>
+</div>
+</div>
+
+<div class="main-grid">
+<div class="card">
+<div style="font-size:10px;letter-spacing:1.6px;font-weight:800;color:#9ca3af; text-align:center">— ELECTRICITY BILLING DETAILS —</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+<div><div style="font-size:10px;font-weight:800;color:#9ca3af;margin-bottom:8px; text-align:center">CUSTOMER NAME</div><input class="input" id="cname" placeholder="Tanishq Arora"></div>
+<div><div style="font-size:10px;font-weight:800;color:#9ca3af;margin-bottom:8px; text-align:center">CONSUMER NUMBER</div><input class="input" id="cno" placeholder="A7-10-001"></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+<div><div style="font-size:10px;font-weight:800;color:#9ca3af;margin-bottom:8px; text-align:center">UNITS CONSUMED (kWh)</div><input class="input" type="number" id="units" placeholder="e.g. 275"></div>
+<div><div style="font-size:10px;font-weight:800;color:#9ca3af;margin-bottom:8px; text-align:center">BILLING MONTH</div><select class="input" id="month"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+</div>
+<button class="btn" onclick="calculate()"><span>⚡ Calculate Electricity Bill</span></button>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px">
+<div style="background:#f8f8fa;border:1px solid #ececf0;border-radius:11px;padding:12px;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:4px"><span style="font-size:11px;font-weight:600">0-100 units</span><b style="color:#7c3aed">₹3.5</b></div>
+<div style="background:#f8f8fa;border:1px solid #ececf0;border-radius:11px;padding:12px;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:4px"><span style="font-size:11px;font-weight:600">101-200 units</span><b style="color:#7c3aed">₹4.5</b></div>
+<div style="background:#f8f8fa;border:1px solid #ececf0;border-radius:11px;padding:12px;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:4px"><span style="font-size:11px;font-weight:600">201-400 units</span><b style="color:#7c3aed">₹6.0</b></div>
+<div style="background:#f8f8fa;border:1px solid #ececf0;border-radius:11px;padding:12px;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:4px"><span style="font-size:11px;font-weight:600">Above 400 units</span><b style="color:#7c3aed">₹7.5</b></div>
+</div>
+</div>
+<div class="card">
+<div style="font-size:10px;letter-spacing:1.6px;font-weight:800;color:#9ca3af; text-align:center">— SLAB RATES &amp; CHARGES —</div>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+<div style="background:#f8f8fa;border:1px solid var(--line);padding:14px;border-radius:11px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:4px; text-align:center"><div><div style="font-weight:700;font-size:12.5px; text-align:center">Energy Charge</div><div style="font-size:11px;color:#7c7e87; text-align:center">Based on slab consumption</div></div><div style="font-weight:800;color:#7c3aed; text-align:center">Variable</div></div>
+<div style="background:#f8f8fa;border:1px solid var(--line);padding:14px;border-radius:11px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:4px; text-align:center"><div><div style="font-weight:700;font-size:12.5px; text-align:center">Fixed Charge</div><div style="font-size:11px;color:#7c7e87; text-align:center">Monthly fixed fee</div></div><div style="font-weight:800; text-align:center">₹100</div></div>
+<div style="background:#f8f8fa;border:1px solid var(--line);padding:14px;border-radius:11px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:4px; text-align:center"><div><div style="font-weight:700;font-size:12.5px; text-align:center">Electricity Duty</div><div style="font-size:11px;color:#7c7e87; text-align:center">5% of energy charge</div></div><div style="font-weight:800; text-align:center">5%</div></div>
+<div style="background:linear-gradient(135deg,#f4f1ff,#eef2ff);border:1px solid #e0d7ff;padding:14px;border-radius:11px; text-align:center"><div style="font-size:11.5px;color:#6d28d9;line-height:1.6; text-align:center"><b>Electricity Bill Formula:</b> Total Payable = Energy Charge + Fixed Charge + Electricity Duty.</div></div>
+</div>
+</div>
+</div>
+
+<div class="bill" id="billBox">
+<div style="padding:26px;text-align:center;border-bottom:1px solid #ececf0"><div style="font-size:10px;letter-spacing:2px;color:#7c3aed;font-weight:800; text-align:center">ELECTRICITY BILL RECEIPT</div><h2 style="font-family:'Syne';margin-top:10px;font-size:23px; text-align:center">Bill Summary</h2><div id="billId" style="font-size:11px;color:#7c7e87;margin-top:10px;font-family:'JetBrains Mono'; text-align:center"></div></div>
+<div class="row"><span>Customer Name</span><b id="bName">-</b></div>
+<div class="row"><span>Consumer Number &amp; Billing Month</span><b id="bMeta">-</b></div>
+<div class="row"><span>Units Consumed</span><b id="bUnits">-</b></div>
+<div class="calc" id="bCalc">-</div>
+<div class="row"><span>Energy Charge (Slab Based)</span><b id="bEnergy">-</b></div>
+<div class="row"><span>Fixed Charge</span><b>₹100.00</b></div>
+<div class="row"><span>Electricity Duty (5%)</span><b id="bDuty">-</b></div>
+<div class="row total"><span>Total Payable Amount</span><b id="bTotal">₹0</b></div>
+<div style="padding:18px;display:flex;gap:12px;background:#f8f8fa; justify-content:center; flex-wrap:wrap"><button class="btn" style="flex:1; min-width:140px; background:#10b981" onclick="saveBill()"><span>💾 Save Electricity Bill</span></button><button class="btn" style="flex:1; min-width:140px; background:#fff;color:#0a0a0f;border:1px solid #ececf0;box-shadow:none" onclick="window.print()"><span style="color:#0a0a0f">🖨️ Print Bill</span></button></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<div style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px"><div style="font-size:12px;font-weight:800; text-align:center">📁 SAVED ELECTRICITY BILLS (<span id="count">0</span>)</div><button onclick="clearDB()" style="border:1px solid #fecaca;background:#fef2f2;color:#ef4444;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer">Clear All Bills</button></div>
+<input class="input" id="search" placeholder="🔍 Search electricity bills by customer name..." oninput="render()" style="margin-top:14px">
+<table id="ht" style="width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px; text-align:center"><tbody><tr><th style="text-align:center;padding:12px 0;color:#9ca3af;font-size:10px">BILL ID</th><th style="text-align:center;color:#9ca3af;font-size:10px">CUSTOMER</th><th style="text-align:center;color:#9ca3af;font-size:10px">UNITS</th><th style="text-align:center;color:#9ca3af;font-size:10px">TOTAL BILL</th><th></th></tr></tbody></table>
+</div>
+
+<div style="text-align:center;padding:34px;color:#9ca3af;font-size:11px; width:100%">Tanishq Arora • A7-10 • Electricity Bill Calculator • Accurate Slab Based Calculation</div>
+</div>
+
+<script>
+const canvas=document.getElementById('particles'), ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+for(let i=0;i<70;i++)particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.25,vy:(Math.random()-0.5)*0.25,a:Math.random()*0.4+0.15});
+(function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>canvas.width)p.vx*=-1;
+  if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(124,58,237,${p.a})`;ctx.fill();
+ });
+ requestAnimationFrame(draw);
+})();
+const glow=document.getElementById('glow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+let cur=null;
+let db=JSON.parse(localStorage.getItem('electricity_best_final')||'[]');
+function calculate(){
+  let name=document.getElementById('cname').value.trim()||'Tanishq Arora';
+  let no=document.getElementById('cno').value.trim()||'A7-10-001';
+  let u=parseFloat(document.getElementById('units').value);
+  let month=document.getElementById('month').value;
+  if(isNaN(u)||u<0){alert('Enter valid units');return;}
+  let energy=0, steps=[];
+  if(u<=100){energy=u*3.5;steps.push(`${u} × ₹3.5 = ₹${energy.toFixed(2)}`);}
+  else if(u<=200){let a=100*3.5,b=(u-100)*4.5;energy=a+b;steps.push(`100 × ₹3.5 = ₹${a.toFixed(2)}`);steps.push(`${u-100} × ₹4.5 = ₹${b.toFixed(2)}`);}
+  else if(u<=400){let a=100*3.5,b=100*4.5,c=(u-200)*6;energy=a+b+c;steps.push(`100 × ₹3.5 = ₹${a.toFixed(2)}`);steps.push(`100 × ₹4.5 = ₹${b.toFixed(2)}`);steps.push(`${u-200} × ₹6 = ₹${c.toFixed(2)}`);}
+  else{let a=100*3.5,b=100*4.5,c=200*6,d=(u-400)*7.5;energy=a+b+c+d;steps.push(`100 × ₹3.5 = ₹${a.toFixed(2)}`);steps.push(`100 × ₹4.5 = ₹${b.toFixed(2)}`);steps.push(`200 × ₹6 = ₹${c.toFixed(2)}`);steps.push(`${u-400} × ₹7.5 = ₹${d.toFixed(2)}`);}
+  let fixed=100, duty=+(energy*0.05).toFixed(2), total=+(energy+fixed+duty).toFixed(2);
+  cur={id:'BILL-'+Date.now().toString().slice(-6),name,no,u,month,energy:energy.toFixed(2),duty,total:total.toFixed(2),steps};
+  document.getElementById('billId').innerText=cur.id+' | '+new Date().toLocaleString();
+  document.getElementById('bName').innerText=name;
+  document.getElementById('bMeta').innerText=no+' • '+month;
+  document.getElementById('bUnits').innerText=u+' kWh';
+  document.getElementById('bCalc').innerText=steps.join('\n')+'\n────────────────────\nEnergy Charge = ₹'+energy.toFixed(2);
+  document.getElementById('bEnergy').innerText='₹'+energy.toFixed(2);
+  document.getElementById('bDuty').innerText='₹'+duty.toFixed(2);
+  document.getElementById('bTotal').innerText='₹'+total.toFixed(2);
+  document.getElementById('billBox').classList.add('show');
+  document.getElementById('billBox').scrollIntoView({behavior:'smooth'});
+}
+function saveBill(){if(!cur){alert('Calculate first');return;}db.unshift(cur);localStorage.setItem('electricity_best_final',JSON.stringify(db));render();}
+function render(){
+  let q=(document.getElementById('search').value||'').toLowerCase();
+  let f=db.filter(x=>x.name.toLowerCase().includes(q));
+  let h=document.getElementById('ht');
+  h.innerHTML='<tr><th style="text-align:center;padding:12px 0;color:#9ca3af;font-size:10px">BILL ID</th><th style="text-align:center;color:#9ca3af;font-size:10px">CUSTOMER</th><th style="text-align:center;color:#9ca3af;font-size:10px">UNITS</th><th style="text-align:center;color:#9ca3af;font-size:10px">TOTAL BILL</th><th></th></tr>';
+  f.forEach(b=>{h.innerHTML+=`<tr style="border-top:1px solid #f8f8fa"><td style="padding:14px 0;font-family:monospace;font-size:11px; text-align:center">${b.id}</td><td style="text-align:center"><b>${b.name}</b><br><span style="font-size:10px;color:#6b7280">${b.no} • ${b.month}</span></td><td style="text-align:center"><b>${b.u}</b> kWh</td><td style="text-align:center"><b>₹${b.total}</b></td><td style="text-align:center"><button onclick="db=db.filter(x=>x.id!='${b.id}');localStorage.setItem('electricity_best_final',JSON.stringify(db));render()" style="border:none;background:#fef2f2;color:#ef4444;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer">Delete</button></td></tr>`});
+  document.getElementById('count').innerText=db.length;
+}
+function clearDB(){if(confirm('Delete all electricity bills?')){db=[];localStorage.removeItem('electricity_best_final');render();}}
+render();
+</script>
+
+
+<script async="" src="./index_files/hud" data-nf-variant="public" data-netlify-site-id="3b64b631-f6a2-417a-938b-678ccf7bda56" data-app-host="app.netlify.com" data-account-tier="free"></script>
+<iframe id="nl-badge-frame" title="Powered by Netlify" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: none; color-scheme: dark; z-index: 2147483645; width: 197px; height: 64px; clip-path: path(&quot;M 3 3 H 184 V 51 H 3 Z&quot;);" data-nl-ready="1" src="./index_files/saved_resource.html"></iframe></body></html>
